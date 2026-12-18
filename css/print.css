@@ -1,0 +1,1024 @@
+/* ==========================================================================
+   දෛව සැලැස්ම (Daiva Blueprint) — Crisp Sinhala Unicode A4 Print-to-PDF Engine
+   Vector-sharp native printing with zero raster blur or Sinhala vowel clipping.
+   ========================================================================== */
+
+:root {
+  --print-bg: #fffdf8;
+  --print-surface: #faf5e6;
+  --print-text: #1c1917;
+  --print-muted: #57534e;
+  --print-accent: #9a7716;
+  --print-border: #d4af37;
+  --print-hairline: rgba(154, 119, 22, 0.35);
+}
+
+body.theme-dark-pdf {
+  --print-bg: #080c1a;
+  --print-surface: #11172b;
+  --print-text: #f5f2e9;
+  --print-muted: #b8c0d4;
+  --print-accent: #f0d77b;
+  --print-border: #d4af37;
+  --print-hairline: rgba(212, 175, 55, 0.34);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #141926;
+  color: var(--print-text);
+  font-family: "Noto Sans Sinhala", sans-serif;
+  font-size: 9.8pt;
+  line-height: 1.65;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==========================================================================
+   STICKY REPORT TOOLBAR (Screen Only — Hidden in @media print)
+   ========================================================================== */
+.report-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(8, 12, 26, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+  padding: 10px 16px;
+}
+
+.tb-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tb-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #f0d77b;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.tb-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tb-btn {
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5f2e9;
+  font-family: "Noto Sans Sinhala", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 8px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tb-btn:hover {
+  background: rgba(212, 175, 55, 0.16);
+}
+
+.tb-btn.tb-gold {
+  background: linear-gradient(135deg, #c9a12c, #f0d77b);
+  color: #080c1a;
+  border-color: #d4af37;
+  font-weight: 700;
+}
+
+.tb-btn.tb-help {
+  border-color: rgba(122, 167, 232, 0.55);
+  color: #cfe0ff;
+}
+
+/* ==========================================================================
+   REPORT CONTAINER & A4 PAGE SHEETS (Screen Preview)
+   ========================================================================== */
+.report-root {
+  padding: 24px 12px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.report-sheet {
+  width: 210mm;
+  max-width: 100%;
+  min-height: 296mm;
+  background: var(--print-bg);
+  color: var(--print-text);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  padding: 10mm 12mm;
+  display: flex;
+  flex-direction: column;
+}
+
+.sheet-frame {
+  border: 1px solid var(--print-border);
+  outline: 0.5px solid var(--print-hairline);
+  outline-offset: 3px;
+  padding: 7mm 8mm;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--print-hairline);
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+  font-size: 7.8pt;
+  color: var(--print-muted);
+}
+
+.sh-brand {
+  font-weight: 700;
+  color: var(--print-accent);
+}
+
+.sheet-body {
+  flex: 1;
+}
+
+.sheet-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--print-hairline);
+  padding-top: 5px;
+  margin-top: 12px;
+  font-size: 7.6pt;
+  color: var(--print-muted);
+}
+
+.sf-page {
+  font-weight: 700;
+  color: var(--print-accent);
+}
+
+/* ==========================================================================
+   COVER PAGE (PAGE 1)
+   ========================================================================== */
+.cover-sheet .sheet-frame {
+  border: 2px solid var(--print-border);
+  outline: 1px solid var(--print-border);
+  outline-offset: 4px;
+  justify-content: center;
+}
+
+.cover-layout {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 252mm;
+  padding: 10mm 4mm 6mm;
+}
+
+.cover-ornament-top {
+  font-size: 14pt;
+  color: var(--print-accent);
+  letter-spacing: 0.35em;
+}
+
+.cover-kicker {
+  font-family: "Cinzel", "Noto Sans Sinhala", serif;
+  font-size: 9pt;
+  letter-spacing: 0.14em;
+  color: var(--print-accent);
+  margin-top: 6px;
+}
+
+.cover-title-si {
+  margin: 8px 0 2px;
+  font-size: 30pt;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--print-accent);
+}
+
+.cover-title-en {
+  font-family: "Cinzel", serif;
+  font-size: 14pt;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--print-text);
+}
+
+.cover-tagline {
+  max-width: 150mm;
+  font-size: 9.8pt;
+  color: var(--print-muted);
+  margin: 10px auto 0;
+}
+
+.cover-mandala-wrap {
+  margin: 12px 0;
+}
+
+.cover-client-card {
+  width: 100%;
+  max-width: 156mm;
+  background: var(--print-surface);
+  border: 1.2px solid var(--print-border);
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+
+.cover-for-label {
+  font-size: 8pt;
+  letter-spacing: 0.14em;
+  color: var(--print-muted);
+}
+
+.cover-client-name {
+  font-size: 17pt;
+  font-weight: 700;
+  color: var(--print-accent);
+  margin: 4px 0 10px;
+}
+
+.cover-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 14px;
+  text-align: left;
+  font-size: 9pt;
+}
+
+.cover-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: 156mm;
+  margin-top: 12px;
+}
+
+.cover-kpi {
+  background: var(--print-surface);
+  border: 1px solid var(--print-hairline);
+  border-radius: 8px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cover-kpi span {
+  font-size: 7.8pt;
+  color: var(--print-muted);
+}
+
+.cover-kpi strong {
+  font-size: 10pt;
+  color: var(--print-accent);
+}
+
+.cover-footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  font-size: 8pt;
+  color: var(--print-muted);
+  margin-top: 14px;
+  padding-top: 8px;
+  border-top: 1px solid var(--print-hairline);
+  width: 100%;
+}
+
+/* ==========================================================================
+   CHAPTER HEADERS, CARDS, TABLES & CALLOUTS
+   ========================================================================== */
+.chapter-banner {
+  border-left: 4px solid var(--print-border);
+  background: var(--print-surface);
+  padding: 10px 14px;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 12px;
+}
+
+.cb-kicker {
+  font-family: "Cinzel", "Noto Sans Sinhala", serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--print-accent);
+}
+
+.chapter-banner h2 {
+  margin: 3px 0 0;
+  font-size: 13.5pt;
+  line-height: 1.4;
+  color: var(--print-text);
+}
+
+.chapter-sub-header {
+  border-bottom: 1.5px solid var(--print-border);
+  padding-bottom: 5px;
+  margin-bottom: 12px;
+}
+
+.chapter-sub-header span {
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: var(--print-accent);
+}
+
+.chapter-sub-header h3 {
+  margin: 2px 0 0;
+  font-size: 11.8pt;
+  color: var(--print-text);
+}
+
+.report-card, .callout-gold, .callout-soft, .yoga-card, .remedy-card, .mantra-card, .quarter-card {
+  background: var(--print-surface);
+  border: 1px solid var(--print-hairline);
+  border-radius: 8px;
+  padding: 11px 13px;
+  margin-bottom: 10px;
+}
+
+.callout-gold {
+  border: 1.4px solid var(--print-border);
+}
+
+.callout-label {
+  font-size: 8pt;
+  font-weight: 700;
+  color: var(--print-accent);
+  text-transform: uppercase;
+}
+
+.report-card h3, .callout-gold h3, .callout-soft h3 {
+  margin: 0 0 6px;
+  font-size: 10.6pt;
+  color: var(--print-accent);
+  line-height: 1.45;
+}
+
+.report-card p, .callout-gold p, .callout-soft p, .lead-para {
+  margin: 0;
+  font-size: 9.4pt;
+  line-height: 1.65;
+}
+
+.lead-para {
+  margin-bottom: 10px;
+  color: var(--print-muted);
+}
+
+.meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid var(--print-hairline);
+  font-size: 8.6pt;
+}
+
+/* TOC */
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.toc-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 9pt;
+}
+
+.toc-num {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  color: var(--print-accent);
+  min-width: 22px;
+}
+
+.toc-dots {
+  flex: 1;
+  border-bottom: 1px dotted var(--print-hairline);
+}
+
+.toc-pg {
+  font-weight: 600;
+  color: var(--print-accent);
+  white-space: nowrap;
+}
+
+/* Grids */
+.kv-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.kv-box {
+  background: var(--print-bg);
+  border: 1px solid var(--print-hairline);
+  border-radius: 6px;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+}
+
+.kv-box span {
+  font-size: 7.6pt;
+  color: var(--print-muted);
+}
+
+.kv-box strong {
+  font-size: 9pt;
+  color: var(--print-text);
+}
+
+.two-col-cards, .two-col-mini {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mini-box {
+  background: var(--print-bg);
+  border: 1px solid var(--print-hairline);
+  border-radius: 6px;
+  padding: 9px 10px;
+}
+
+.mini-box h4 {
+  margin: 0 0 4px;
+  font-size: 9.2pt;
+  color: var(--print-accent);
+}
+
+/* Charts & Photos */
+.charts-duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.chart-box svg, .svg-panel svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.svg-panel {
+  margin-bottom: 10px;
+}
+
+.photo-embed-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.photo-embed-grid figure {
+  margin: 0;
+  text-align: center;
+}
+
+.photo-embed-grid img {
+  max-width: 100%;
+  max-height: 54mm;
+  object-fit: contain;
+  border: 1px solid var(--print-border);
+  border-radius: 6px;
+}
+
+.photo-embed-grid figcaption {
+  font-size: 8pt;
+  color: var(--print-muted);
+  margin-top: 4px;
+}
+
+/* Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.3pt;
+  line-height: 1.48;
+}
+
+.data-table th, .data-table td {
+  border: 1px solid var(--print-hairline);
+  padding: 5px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table th {
+  background: var(--print-bg);
+  color: var(--print-accent);
+  font-weight: 700;
+}
+
+.data-table tr.row-active td {
+  background: rgba(212, 175, 55, 0.18);
+  font-weight: 600;
+}
+
+.dig-pill {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 7.7pt;
+  font-weight: 700;
+  border: 1px solid var(--print-hairline);
+}
+
+.tag-inline {
+  color: var(--print-muted);
+  font-size: 7.4pt;
+}
+
+/* Planet Detail Stack */
+.planet-grid-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.planet-detail-card {
+  background: var(--print-surface);
+  border: 1px solid var(--print-hairline);
+  border-radius: 7px;
+  padding: 8px 11px;
+}
+
+.pdc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 9.2pt;
+}
+
+.pdc-meta {
+  font-size: 7.9pt;
+  color: var(--print-muted);
+  margin: 2px 0 4px;
+}
+
+.planet-detail-card p {
+  margin: 0;
+  font-size: 8.8pt;
+}
+
+/* Yogas */
+.yoga-card {
+  padding: 8px 11px;
+  margin-bottom: 7px;
+}
+
+.yoga-card p {
+  font-size: 8.8pt;
+  line-height: 1.52;
+}
+
+.yoga-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.yoga-top h4 {
+  margin: 0;
+  font-size: 9.6pt;
+  color: var(--print-accent);
+}
+
+.yoga-badge {
+  font-size: 7.4pt;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--print-border);
+  color: var(--print-accent);
+}
+
+.yoga-rule {
+  font-size: 8.5pt;
+  margin-bottom: 2px;
+}
+
+.yoga-meta {
+  font-size: 7.7pt;
+  color: var(--print-muted);
+  margin-bottom: 3px;
+}
+
+/* Quarters (Ch 9) */
+.quarters-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.qc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.qc-badge {
+  display: inline-block;
+  background: var(--print-accent);
+  color: var(--print-bg);
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 8pt;
+  padding: 1px 7px;
+  border-radius: 4px;
+  margin-right: 6px;
+}
+
+.star-meter {
+  color: var(--print-accent);
+  font-size: 11pt;
+  letter-spacing: 1px;
+}
+
+.star-empty {
+  opacity: 0.32;
+}
+
+.qc-transits {
+  font-size: 8pt;
+  color: var(--print-muted);
+  padding-bottom: 5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--print-hairline);
+}
+
+.qc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 12px;
+  font-size: 8.6pt;
+}
+
+/* Status, Remedies, Mantras & Checklists */
+.status-banner {
+  padding: 7px 11px;
+  border-radius: 6px;
+  font-size: 9pt;
+  border: 1px solid var(--print-border);
+}
+
+.sb-warn {
+  background: rgba(212, 132, 55, 0.14);
+}
+
+.sb-ok {
+  background: rgba(74, 158, 108, 0.12);
+}
+
+.rc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  color: var(--print-accent);
+}
+
+.rc-reason {
+  font-size: 7.9pt;
+  color: var(--print-muted);
+}
+
+.remedy-card p {
+  margin: 3px 0;
+  font-size: 8.9pt;
+}
+
+.mantra-card h4 {
+  margin: 0 0 5px;
+  color: var(--print-accent);
+  font-size: 9.8pt;
+}
+
+.mantra-verse {
+  margin: 0 0 5px;
+  font-family: "Noto Sans Sinhala", serif;
+  font-size: 9.4pt;
+  font-weight: 600;
+  white-space: pre-wrap;
+  background: var(--print-bg);
+  border-left: 3px solid var(--print-border);
+  padding: 7px 10px;
+}
+
+.mantra-meaning {
+  margin: 0;
+  font-size: 8.6pt;
+  color: var(--print-muted);
+}
+
+.bullet-gold {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 9.1pt;
+}
+
+.bullet-gold li {
+  margin-bottom: 5px;
+}
+
+.disclaimer-box {
+  background: var(--print-bg);
+  border: 1px dashed var(--print-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 8.5pt;
+  color: var(--print-muted);
+}
+
+.disclaimer-box h4 {
+  margin: 0 0 4px;
+  color: var(--print-accent);
+}
+
+.notice-pill {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 8.2pt;
+  border: 1px solid var(--print-border);
+  background: var(--print-bg);
+}
+
+/* Ch 12 Weeks, Notes & Blessing */
+.weeks-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.week-box {
+  background: var(--print-surface);
+  border: 1px solid var(--print-hairline);
+  border-radius: 8px;
+  padding: 9px 11px;
+}
+
+.week-box h4 {
+  margin: 0 0 6px;
+  font-size: 9.4pt;
+  color: var(--print-accent);
+}
+
+.chk-line {
+  display: block;
+  font-size: 8.5pt;
+  margin-bottom: 5px;
+}
+
+.notes-box {
+  background: var(--print-surface);
+  border: 1px solid var(--print-hairline);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.notes-box h4 {
+  margin: 0 0 8px;
+  font-size: 9.4pt;
+  color: var(--print-accent);
+}
+
+.note-line {
+  height: 22px;
+  border-bottom: 1px dotted var(--print-hairline);
+}
+
+.closing-blessing {
+  text-align: center;
+  border-top: 1.5px solid var(--print-border);
+  padding-top: 10px;
+}
+
+.blessing-pali {
+  font-size: 11.2pt;
+  font-weight: 700;
+  color: var(--print-accent);
+  margin-bottom: 4px;
+}
+
+.closing-blessing p {
+  margin: 0 0 6px;
+  font-size: 9.2pt;
+}
+
+.closing-disclaimer {
+  font-size: 7.8pt;
+  color: var(--print-muted);
+}
+
+.closing-contact {
+  margin-top: 4px;
+  font-size: 8.2pt;
+  color: var(--print-accent);
+}
+
+/* Empty State & Help Modal */
+.empty-report-card {
+  max-width: 520px;
+  margin: 60px auto;
+  background: #11172b;
+  color: #f5f2e9;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 14px;
+  padding: 28px;
+  text-align: center;
+}
+
+.empty-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.help-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 7, 16, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 90;
+}
+
+.help-modal[hidden] {
+  display: none;
+}
+
+.help-modal-card {
+  width: min(560px, 100%);
+  background: #0f162c;
+  color: #f5f2e9;
+  border: 1px solid #d4af37;
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+
+.hm-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.hm-head h3 {
+  margin: 0;
+  color: #f0d77b;
+  font-size: 1.05rem;
+}
+
+.hm-close {
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  background: transparent;
+  color: #f5f2e9;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.hm-block {
+  margin-bottom: 14px;
+}
+
+.hm-block h4 {
+  margin: 0 0 6px;
+  color: #f0d77b;
+}
+
+.hm-block ol {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.88rem;
+}
+
+.hm-block code {
+  background: rgba(212, 175, 55, 0.16);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: #f0d77b;
+}
+
+.mt-xs { margin-top: 6px; }
+.mt-sm { margin-top: 10px; }
+
+/* Mobile screen responsiveness for report preview */
+@media screen and (max-width: 780px) {
+  .report-sheet {
+    min-height: auto;
+    padding: 10px;
+  }
+  .sheet-frame {
+    padding: 12px;
+  }
+  .charts-duo, .two-col-cards, .two-col-mini, .qc-grid, .weeks-grid, .kv-grid-3, .cover-kpi-row, .cover-meta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   STRICT A4 PRINT ENGINE (@media print)
+   ========================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 12mm 14mm 14mm 14mm;
+}
+
+@media print {
+  html, body {
+    background: var(--print-bg) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .report-toolbar,
+  .help-modal {
+    display: none !important;
+  }
+
+  .report-root {
+    padding: 0 !important;
+    gap: 0 !important;
+    display: block !important;
+  }
+
+  .report-sheet {
+    width: 100% !important;
+    min-height: 268mm !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: var(--print-bg) !important;
+  }
+
+  .sheet-frame {
+    min-height: 266mm !important;
+    padding: 6mm 7mm !important;
+  }
+
+  .page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .no-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cover-layout {
+    min-height: 250mm !important;
+  }
+}

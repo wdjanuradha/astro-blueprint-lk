@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>දෛව සැලැස්ම — Daiva Blueprint | පිටු 20+ ජන්ම පත්‍ර විශ්ලේෂණය</title>
+  <meta name="description" content="ලග්න හා නවාංශක කේන්දර, රාජ යෝග, වත්මන් දශා සහ ඉදිරි වසර 2ක සවිස්තරාත්මක සිංහල ජ්‍යෝතිෂ වාර්තාව (A4 PDF)." />
+  <link rel="canonical" href="https://wdjanuradha.github.io/astro-blueprint-lk/" />
+
+  <!-- Open Graph / WhatsApp / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="දෛව සැලැස්ම" />
+  <meta property="og:locale" content="si_LK" />
+  <meta property="og:url" content="https://wdjanuradha.github.io/astro-blueprint-lk/" />
+  <meta property="og:title" content="දෛව සැලැස්ම — ඔබේ පිටු 20+ විශ්වීය ජීවිත සැලැස්ම" />
+  <meta property="og:description" content="ලග්න, නවාංශක, රාජ යෝග, දශා සහ ඉදිරි වසර 2ක අනාවැකිය A4 PDF ලෙස ලබාගන්න." />
+  <meta property="og:image" content="https://wdjanuradha.github.io/astro-blueprint-lk/assets/og-preview.jpg?v=1" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Daiva Blueprint — Obsidian and gold celestial astrology 20+ page PDF report preview" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="දෛව සැලැස්ම — ඔබේ පිටු 20+ විශ්වීය ජීවිත සැලැස්ම" />
+  <meta name="twitter:description" content="ලග්න, නවාංශක, රාජ යෝග, දශා සහ ඉදිරි වසර 2ක අනාවැකිය A4 PDF ලෙස ලබාගන්න." />
+  <meta name="twitter:image" content="https://wdjanuradha.github.io/astro-blueprint-lk/assets/og-preview.jpg?v=1" />
+
+  <!-- Favicons & Theme Color -->
+  <meta name="theme-color" content="#080c1a" />
+  <link rel="icon" href="./favicon.ico" sizes="32x32" />
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" sizes="180x180" />
+
+  <!-- Google Fonts: Noto Sans Sinhala & Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Subtle Celestial Background -->
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+  <div class="sacred-bg-wheel" aria-hidden="true">
+    <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="300" cy="300" r="275" fill="none" stroke="#d4af37" stroke-width="0.9"/>
+      <circle cx="300" cy="300" r="220" fill="none" stroke="#d4af37" stroke-width="0.7" stroke-dasharray="6 6"/>
+      <circle cx="300" cy="300" r="140" fill="none" stroke="#d4af37" stroke-width="0.8"/>
+      <polygon points="300,40 340,210 510,120 390,260 560,300 390,340 510,480 340,390 300,560 260,390 90,480 210,340 40,300 210,260 90,120 260,210" fill="none" stroke="#d4af37" stroke-width="0.8"/>
+    </svg>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-lockup">
+        <svg class="brand-emblem" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
+          <rect x="0" y="0" width="64" height="64" rx="14" fill="#080c1a"/>
+          <rect x="3" y="3" width="58" height="58" rx="11.5" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-opacity="0.55"/>
+          <polygon points="32,8 36.2,21.8 49,15 42.2,27.8 56,32 42.2,36.2 49,49 36.2,42.2 32,56 27.8,42.2 15,49 21.8,36.2 8,32 21.8,27.8 15,15 27.8,21.8" fill="#d4af37"/>
+          <polygon points="32,19 45,32 32,45 19,32" fill="none" stroke="#f5f2e9" stroke-width="2"/>
+          <circle cx="32" cy="32" r="4.2" fill="#080c1a"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-si">දෛව සැලැස්ම</span>
+          <span class="brand-en" data-i18n="brandSub">Daiva Blueprint • පිටු 20+ සිංහල ජ්‍යෝතිෂ වාර්තාව</span>
+        </div>
+      </a>
+
+      <div class="header-controls">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" id="lang-si-btn" class="lang-btn active">සිං</button>
+          <button type="button" id="lang-en-btn" class="lang-btn">EN</button>
+        </div>
+        <button type="button" id="open-drawer-btn" class="btn-outline-gold btn-drawer-trigger">
+          <span data-i18n="savedReportsBtn">මගේ පසුගිය වාර්තා</span>
+          <span id="saved-count-badge" class="count-pill">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-content">
+        <div class="hero-pill" data-i18n="heroBadge">100% නොමිලේ • අගුළු නැත • පෞද්ගලිකත්වය සුරකියි</div>
+        <h1 class="hero-title" data-i18n="heroTitle">ඔබේ විශ්වීය දෛව සැලැස්ම හෙළි කරගන්න</h1>
+        <p class="hero-subtitle" data-i18n="heroSubtitle">
+          ශ්‍රී ලාංකික වෛදික ජ්‍යෝතිෂ්‍යයේ සැබෑ තාරකා විද්‍යාත්මක ගණනය කිරීම් මත පදනම්ව ලග්න, නවාංශක, රාජ යෝග, දශා සහ ඉදිරි වසර 2ක සම්පූර්ණ පිටු 22–26 A4 PDF වාර්තාව ක්ෂණිකව සාදාගන්න.
+        </p>
+        <div class="hero-actions">
+          <button type="button" id="hero-start-btn" class="btn-primary-gold" data-i18n="ctaPrimary">
+            මගේ වාර්තාව දැන්ම සාදන්න
+          </button>
+          <button type="button" id="hero-sample-btn" class="btn-secondary-glass" data-i18n="ctaSample">
+            නිදර්ශන වාර්තාව බලන්න (Sample)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 Secret Chapters Showcase Grid -->
+    <section class="section-block" id="chapters-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="sec-ornament">✦ XII CHAPTERS ✦</div>
+          <h2 data-i18n="chaptersHeading">සම්පූර්ණ PDF වාර්තාවේ අඩංගු රහස් පරිච්ඡේද 12</h2>
+          <p data-i18n="chaptersSub">සියලුම පරිච්ඡේද කිසිදු සීමාවකින් තොරව සිංහලෙන් සහ ඉංග්‍රීසියෙන් විවෘත වේ.</p>
+        </div>
+        <div id="chapters-grid" class="chapters-grid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Birth Details & Chart Input Wizard -->
+    <section class="section-block" id="wizard-section">
+      <div class="container">
+        <div class="glass-panel wizard-shell">
+          <div class="section-head compact">
+            <h2 data-i18n="wizardHeading">ඔබේ ජන්ම තොරතුරු ඇතුළත් කරන්න</h2>
+            <p data-i18n="wizardSub">සියලුම ගණනය කිරීම් ඔබගේ දුරකථනයේ/පරිගණකයේ පමණක් සිදුවේ — දත්ත කිසිදු සේවාදායකයකට නොයවයි.</p>
+          </div>
+
+          <!-- Mode Switcher (Mode A vs Mode B) -->
+          <div class="mode-tabs" role="tablist">
+            <button type="button" id="mode-a-btn" class="mode-tab active" role="tab" data-i18n="modeATab">
+              උපන් විස්තර (ස්වයංක්‍රීය ගණනය)
+            </button>
+            <button type="button" id="mode-b-btn" class="mode-tab" role="tab" data-i18n="modeBTab">
+              කේන්දර ඡායාරූප / අතින් ඇතුළත් කිරීම
+            </button>
+          </div>
+
+          <!-- MODE A: 3-Step Birth Details Wizard -->
+          <div id="mode-a-panel">
+            <div class="stepper-bar">
+              <button type="button" class="step-pill active" data-step="1" data-i18n="step1Title">1. පෞද්ගලික විස්තර</button>
+              <button type="button" class="step-pill" data-step="2" data-i18n="step2Title">2. උපන් දිනය, වේලාව සහ ස්ථානය</button>
+              <button type="button" class="step-pill" data-step="3" data-i18n="step3Title">3. වේලා කලාපය & අමතර සැකසුම්</button>
+            </div>
+
+            <form id="mode-a-form" novalidate>
+              <!-- Step 1 -->
+              <div class="wizard-step-pane" data-step="1">
+                <div class="form-grid-2">
+                  <div class="form-field">
+                    <label for="input-name" data-i18n="fullNameLabel">සම්පූර්ණ නම</label>
+                    <input type="text" id="input-name" required data-i18n-placeholder="fullNamePlaceholder" placeholder="උදා: කවිඳු පෙරේරා" />
+                  </div>
+                  <div class="form-field">
+                    <label data-i18n="genderLabel">ස්ත්‍රී / පුරුෂ භාවය</label>
+                    <div class="radio-row">
+                      <label class="radio-chip">
+                        <input type="radio" name="gender" value="male" checked />
+                        <span data-i18n="genderMale">පුරුෂ</span>
+                      </label>
+                      <label class="radio-chip">
+                        <input type="radio" name="gender" value="female" />
+                        <span data-i18n="genderFemale">ස්ත්‍රී</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                <div class="wizard-nav end">
+                  <button type="button" id="step1-next" class="btn-primary-gold" data-i18n="nextStepBtn">ඊළඟ පියවර →</button>
+                </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="wizard-step-pane" data-step="2" hidden>
+                <div class="form-grid-2">
+                  <div class="form-field">
+                    <label for="input-dob" data-i18n="dobLabel">උපන් දිනය (1900 – 2099)</label>
+                    <input type="date" id="input-dob" min="1900-01-01" max="2099-12-31" value="1995-05-14" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="input-tob" data-i18n="tobLabel">උපන් වේලාව (පැය : මිනිත්තු)</label>
+                    <input type="time" id="input-tob" value="09:15" />
+                    <label class="checkbox-inline">
+                      <input type="checkbox" id="input-unknown-time" />
+                      <span data-i18n="unknownTimeLabel">නිවැරදි උපන් වේලාව නොදනිමි (දහවල් 12:00 භාවිතා කරයි)</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div id="unknown-time-notice" class="inline-alert warn" hidden data-i18n="unknownTimeNotice"></div>
+
+                <div class="form-field mt-md">
+                  <label for="city-search" data-i18n="birthPlaceLabel">උපන් ස්ථානය (ශ්‍රී ලංකාවේ නගරය තෝරන්න හෝ සොයන්න)</label>
+                  <input type="search" id="city-search" data-i18n-placeholder="birthPlaceSearchPlaceholder" placeholder="නගරයේ නම සොයන්න (උදා: Colombo / කොළඹ)..." />
+                  <select id="birth-place-select" class="mt-xs" aria-label="Birth city"></select>
+                </div>
+
+                <div id="custom-coords-box" class="form-grid-2 mt-sm" hidden>
+                  <div class="form-field">
+                    <label for="input-lat" data-i18n="latLabel">අක්ෂාංශ (Latitude °N)</label>
+                    <input type="number" id="input-lat" step="0.0001" value="6.9271" />
+                  </div>
+                  <div class="form-field">
+                    <label for="input-lon" data-i18n="lonLabel">දේශාංශ (Longitude °E)</label>
+                    <input type="number" id="input-lon" step="0.0001" value="79.8612" />
+                  </div>
+                </div>
+
+                <div class="wizard-nav">
+                  <button type="button" id="step2-prev" class="btn-secondary-glass" data-i18n="prevStepBtn">← පෙර පියවර</button>
+                  <button type="button" id="step2-next" class="btn-primary-gold" data-i18n="nextStepBtn">ඊළඟ පියවර →</button>
+                </div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="wizard-step-pane" data-step="3" hidden>
+                <div class="tz-summary-card">
+                  <div class="tz-row">
+                    <span data-i18n="tzAppliedLabel">යොදාගත් වේලා කලාපය:</span>
+                    <strong id="tz-resolved-label" class="gold-text">UTC+05:30 (Asia/Colombo)</strong>
+                  </div>
+                  <div id="tz-historical-alert" class="inline-alert info mt-xs" hidden></div>
+
+                  <label class="checkbox-inline mt-sm">
+                    <input type="checkbox" id="toggle-manual-offset" />
+                    <span data-i18n="tzOverrideToggle">වේලා කලාපය අතින් වෙනස් කරන්න (උසස් භාවිතයට)</span>
+                  </label>
+                  <div id="manual-offset-wrap" class="form-field mt-xs" hidden>
+                    <label for="input-manual-offset" data-i18n="tzManualLabel">UTC වෙනස (මිනිත්තු වලින්)</label>
+                    <input type="number" id="input-manual-offset" value="330" min="-720" max="840" step="15" />
+                  </div>
+                </div>
+
+                <details class="accordion-box mt-md">
+                  <summary data-i18n="advancedAccordion">අමතර ජ්‍යෝතිෂ සැකසුම් (රාහු / කේතු ගණනය)</summary>
+                  <div class="accordion-body">
+                    <div class="form-field">
+                      <label for="input-node-mode" data-i18n="nodeModeLabel">රාහු / කේතු ගණන ක්‍රමය</label>
+                      <select id="input-node-mode">
+                        <option value="mean" data-i18n="nodeMean">මධ්‍යම රාහු (Mean Node — සම්මත)</option>
+                        <option value="true" data-i18n="nodeTrue">සත්‍ය රාහු (True Node)</option>
+                      </select>
+                    </div>
+                  </div>
+                </details>
+
+                <div class="wizard-nav mt-md">
+                  <button type="button" id="step3-prev" class="btn-secondary-glass" data-i18n="prevStepBtn">← පෙර පියවර</button>
+                  <button type="submit" id="generate-mode-a-btn" class="btn-primary-gold btn-lg" data-i18n="generateBtn">
+                    මගේ දෛව සැලැස්ම ගණනය කරන්න
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- MODE B: Horoscope Photo Attach & Manual Kotu Entry -->
+          <div id="mode-b-panel" hidden>
+            <form id="mode-b-form" novalidate>
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="manual-name" data-i18n="fullNameLabel">සම්පූර්ණ නම</label>
+                  <input type="text" id="manual-name" required data-i18n-placeholder="fullNamePlaceholder" placeholder="උදා: කවිඳු පෙරේරා" />
+                </div>
+                <div class="form-field">
+                  <label data-i18n="genderLabel">ස්ත්‍රී / පුරුෂ භාවය</label>
+                  <div class="radio-row">
+                    <label class="radio-chip">
+                      <input type="radio" name="manual-gender" value="male" checked />
+                      <span data-i18n="genderMale">පුරුෂ</span>
+                    </label>
+                    <label class="radio-chip">
+                      <input type="radio" name="manual-gender" value="female" />
+                      <span data-i18n="genderFemale">ස්ත්‍රී</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Photo Upload Block -->
+              <div class="sub-card mt-md">
+                <h3 data-i18n="photoSectionTitle">කේන්දර පිටපත් ඡායාරූප අමුණන්න (අත්‍යවශ්‍ය නොවේ)</h3>
+                <p class="muted-sm" data-i18n="photoSectionHint"></p>
+                <div class="form-grid-2 mt-sm">
+                  <div class="photo-drop">
+                    <label for="lagna-photo-input" data-i18n="lagnaPhotoLabel">ලග්න කේන්දර ඡායාරූපය</label>
+                    <input type="file" id="lagna-photo-input" accept="image/jpeg,image/png,image/webp" />
+                    <img id="lagna-photo-preview" class="photo-thumb" alt="Lagna chart preview" hidden />
+                  </div>
+                  <div class="photo-drop">
+                    <label for="navamsa-photo-input" data-i18n="navamsaPhotoLabel">නවාංශක කේන්දර ඡායාරූපය</label>
+                    <input type="file" id="navamsa-photo-input" accept="image/jpeg,image/png,image/webp" />
+                    <img id="navamsa-photo-preview" class="photo-thumb" alt="Navamsha chart preview" hidden />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Manual Kotu Entry -->
+              <div class="sub-card mt-md">
+                <h3 data-i18n="manualKotuTitle">අතින් කොටු කේන්දරය සකසන්න (D1 ලග්න & D9 නවාංශක)</h3>
+                <p class="muted-sm" data-i18n="manualKotuHint"></p>
+
+                <div class="form-grid-2 mt-sm">
+                  <div class="form-field">
+                    <label for="manual-lagna-sign" data-i18n="lagnaSignSelect">ලග්න රාශිය (D1)</label>
+                    <select id="manual-lagna-sign"></select>
+                  </div>
+                  <div class="form-field">
+                    <label for="manual-d9-lagna-sign" data-i18n="d9LagnaSignSelect">නවාංශක ලග්නය (D9)</label>
+                    <select id="manual-d9-lagna-sign"></select>
+                  </div>
+                </div>
+
+                <div class="manual-grid-head mt-sm">
+                  <span>ග්‍රහයා / Planet</span>
+                  <span>ලග්න රාශිය (D1)</span>
+                  <span>නවාංශකය (D9)</span>
+                  <span>වක්‍ර</span>
+                </div>
+                <div id="manual-planets-grid" class="manual-planets-grid"></div>
+
+                <div class="inline-alert info mt-sm" data-i18n="manualDashaNote"></div>
+                <div class="form-grid-2 mt-sm">
+                  <div class="form-field">
+                    <label for="manual-dob" data-i18n="dobLabel">උපන් දිනය (අත්‍යවශ්‍ය නොවේ — දශා සඳහා)</label>
+                    <input type="date" id="manual-dob" min="1900-01-01" max="2099-12-31" />
+                  </div>
+                  <div class="form-field">
+                    <label for="manual-tob" data-i18n="tobLabel">උපන් වේලාව (අත්‍යවශ්‍ය නොවේ)</label>
+                    <input type="time" id="manual-tob" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="wizard-nav end mt-md">
+                <button type="submit" id="generate-mode-b-btn" class="btn-primary-gold btn-lg" data-i18n="generateBtn">
+                  මගේ දෛව සැලැස්ම ගණනය කරන්න
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instant Interactive Preview Dashboard -->
+    <section class="section-block" id="preview-dashboard" hidden>
+      <div class="container">
+        <div class="glass-panel dashboard-shell">
+          <div class="section-head compact">
+            <div class="sec-ornament">✦ LIVE BLUEPRINT READY ✦</div>
+            <h2 data-i18n="previewHeading">ඔබේ ජන්ම පත්‍ර සාරාංශය</h2>
+          </div>
+
+          <div id="dash-notices"></div>
+
+          <!-- Prominent Action Bar -->
+          <div class="action-bar">
+            <button type="button" id="open-pdf-btn" class="btn-primary-gold btn-lg" data-i18n="openPdfBtn">
+              සම්පූර්ණ පිටු 20+ PDF වාර්තාව විවෘත කරන්න / Download PDF
+            </button>
+            <div class="action-bar-secondary">
+              <button type="button" id="export-json-btn" class="btn-secondary-glass" data-i18n="exportJsonBtn">
+                වාර්තාව සුරකින්න (Export JSON)
+              </button>
+              <button type="button" id="import-json-btn" class="btn-secondary-glass" data-i18n="importJsonBtn">
+                Restore JSON
+              </button>
+              <input type="file" id="import-json-input" accept="application/json" hidden />
+              <button type="button" id="copy-summary-btn" class="btn-outline-gold" data-i18n="copySummaryBtn">
+                Copy Summary (WhatsApp Text)
+              </button>
+            </div>
+          </div>
+
+          <!-- 6 KPI Pills -->
+          <div id="kpi-grid" class="kpi-grid"></div>
+
+          <!-- D1 & D9 Kotu Charts -->
+          <div class="dash-charts-grid">
+            <div class="dash-card">
+              <h3 data-i18n="lagnaChartTitle">ලග්න කේන්දරය (D1)</h3>
+              <div id="dash-d1-chart" class="svg-wrap"></div>
+            </div>
+            <div class="dash-card">
+              <h3 data-i18n="navamsaChartTitle">නවාංශක කේන්දරය (D9)</h3>
+              <div id="dash-d9-chart" class="svg-wrap"></div>
+            </div>
+          </div>
+
+          <!-- Planetary Strength SVG -->
+          <div class="dash-card mt-md">
+            <h3 data-i18n="strengthChartTitle">ග්‍රහ බල ප්‍රස්තාරය</h3>
+            <div id="dash-strength-chart" class="svg-wrap-wide"></div>
+          </div>
+
+          <!-- Planetary Degree Table -->
+          <div class="dash-card mt-md">
+            <h3 data-i18n="planetTableTitle">නවග්‍රහ පිහිටීම් සහ අංශක වගුව</h3>
+            <div class="table-scroll">
+              <table class="dash-table">
+                <thead>
+                  <tr>
+                    <th>ග්‍රහයා / Planet</th>
+                    <th>රාශිය (D1)</th>
+                    <th>භාවය</th>
+                    <th>අංශක</th>
+                    <th>නැකත (පාද)</th>
+                    <th>නවාංශක (D9)</th>
+                    <th>බලය / Dignity</th>
+                  </tr>
+                </thead>
+                <tbody id="dash-planet-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Saved Reports Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="saved-drawer" class="saved-drawer" aria-label="Saved reports">
+    <div class="drawer-head">
+      <h3 data-i18n="drawerTitle">මගේ පසුගිය වාර්තා</h3>
+      <button type="button" id="close-drawer-btn" class="icon-close" aria-label="Close">✕</button>
+    </div>
+    <div id="saved-reports-list" class="drawer-list"></div>
+  </aside>
+
+  <!-- Footer & Ethical Disclaimer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">✦ දෛව සැලැස්ම — Daiva Blueprint (v1.0.0)</div>
+      <div id="footer-optional-contact" class="footer-contact" hidden></div>
+      <div class="footer-disclaimer">
+        <strong data-i18n="disclaimerTitle">වැදගත් දැනුම්දීම</strong>:
+        <span data-i18n="disclaimerText"></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

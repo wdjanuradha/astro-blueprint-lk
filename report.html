@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>දෛව සැලැස්ම — Daiva Blueprint | සම්පූර්ණ පිටු 24 A4 PDF වාර්තාව</title>
+
+  <!-- Favicons & Theme Color -->
+  <meta name="theme-color" content="#080c1a" />
+  <link rel="icon" href="./favicon.ico" sizes="32x32" />
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" sizes="180x180" />
+
+  <!-- Google Fonts: Noto Sans Sinhala & Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/print.css" />
+</head>
+<body class="theme-parchment-pdf">
+  <!-- Sticky Action Toolbar (Hidden completely inside @media print) -->
+  <nav class="report-toolbar" aria-label="Report actions">
+    <div class="tb-inner">
+      <div class="tb-brand">
+        <img src="./assets/favicon.svg" alt="" width="26" height="26" />
+        <span>දෛව සැලැස්ම</span>
+      </div>
+      <div class="tb-buttons">
+        <button type="button" id="btn-print-pdf" class="tb-btn tb-gold">🖨 PDF ලෙස සුරකින්න / Print (A4)</button>
+        <button type="button" id="btn-theme-toggle" class="tb-btn">☾ අඳුරු රන්වන් (Dark)</button>
+        <button type="button" id="btn-lang-toggle" class="tb-btn">EN / English</button>
+        <button type="button" id="btn-export-json" class="tb-btn">⬇ Export JSON</button>
+        <button type="button" id="btn-pdf-help" class="tb-btn tb-help">? PDF Save කරගන්නේ කොහොමද?</button>
+        <button type="button" id="btn-back-dash" class="tb-btn">← මුල් පිටුවට</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Full 24-Page Vector-Crisp Report Container -->
+  <main id="report-root" class="report-root"></main>
+
+  <!-- Sinhala & English PDF Save Helper Modal (Hidden inside @media print) -->
+  <div id="pdf-help-modal" class="help-modal" hidden role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+    <div class="help-modal-card">
+      <div class="hm-head">
+        <h3 id="help-modal-title">PDF Save කරගන්නේ කොහොමද? (A4 PDF Guide)</h3>
+        <button type="button" id="close-help-modal" class="hm-close" aria-label="Close">✕</button>
+      </div>
+      <div class="hm-body">
+        <div class="hm-block">
+          <h4>💻 පරිගණකයේ (Chrome / Edge Desktop)</h4>
+          <ol>
+            <li>ඉහළ <strong>“PDF ලෙස සුරකින්න / Print (A4)”</strong> බොත්තම ඔබන්න (හෝ <code>Ctrl + P</code>).</li>
+            <li><strong>Destination:</strong> <code>Save as PDF</code> තෝරන්න.</li>
+            <li><strong>Paper size:</strong> <code>A4</code> සහ <strong>Margins:</strong> <code>Default</code> හෝ <code>None</code> තබන්න.</li>
+            <li><strong>More settings → Background graphics</strong> කොටුව <strong>අනිවාර්යයෙන් ✓ (Enable)</strong> කරන්න.</li>
+            <li><strong>Save</strong> ඔබා පැහැදිලි සිංහල පිටු 24 PDF ගොනුව සුරකින්න!</li>
+          </ol>
+        </div>
+        <div class="hm-block">
+          <h4>📱 ජංගම දුරකථනයේ (Android Chrome / iPhone Safari)</h4>
+          <ol>
+            <li><strong>Android:</strong> Print බොත්තම ඔබා ඉහළින් <code>Save as PDF</code> තෝරන්න → Paper Size: <code>ISO A4</code> → කහ/නිල් PDF අයිකනය ඔබන්න.</li>
+            <li><strong>iPhone (Safari):</strong> Print බොත්තම ඔබා පිටු පෙරදසුන ඇඟිලි දෙකෙන් විශාල කර (Pinch-out) <strong>Share → Save to Files</strong> ඔබන්න.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/report-page.js"></script>
+</body>
+</html>
